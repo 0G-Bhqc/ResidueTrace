@@ -19,6 +19,10 @@ Give ResidueTrace an annotated figure, a CSV table and an mmCIF structure, linke
 - **For authors and reviewers:** open the offline HTML report, compare the two identifiers, and follow a figure box to its exact table row. [Download a sample report](docs/examples/3b9f-conflict.html?raw=1) and open it in your browser.
 - **For analysis pipelines:** read the same verdicts and supporting records as JSON. The [input and output reference](docs/reference.md) covers formats, statuses and exit codes.
 
+## What counts as observed
+
+Gemmi reads one data block from plain mmCIF or a gzip-compressed archive (`.cif.gz`). For gzip, pin the SHA-256 of the downloaded **compressed bytes**, not the unpacked text. Integrity is checked before decompression; gzip data is recognized by its header and limited to 256 MiB of expanded content. No file is unpacked to disk. V1 requires `_entity.id,type` and the following `_atom_site` columns: `label_entity_id`, `label_asym_id`, `label_seq_id`, `label_comp_id`, `auth_asym_id`, `auth_seq_id`, `pdbx_PDB_ins_code`, `pdbx_PDB_model_num`, `Cartn_x`, `Cartn_y`, `Cartn_z`, `occupancy`.
+
 ## Try it locally
 
 Requires Python 3.11+. Run these commands in a Python environment of your choice:
