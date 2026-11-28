@@ -32,6 +32,8 @@ python -m residuetrace demo --out out/demo
 
 Open `out/demo/report.html`. The included teaching example is synthetic and should pass. To see an intentional mismatch before installing anything, [inspect the 3B9F evidence](docs/case-3b9f.md). The audit runs offline; installing dependencies may require a connection. Reports embed the supplied figure and table fields, so share them as carefully as the originals.
 
+For scripts and pipelines that resolve individual identifier claims without figures, CSV, or HTML, see [docs/resolve.md](docs/resolve.md): `residuetrace resolve STRUCTURE --sha256 SHA` reads one JSON claim per stdin line and writes one JSON result per line to stdout — exit `0` when every claim is unique, `1` when any line is unresolved, `2` for bad input or a hash mismatch.
+
 [Benchmark and data provenance](benchmark/README.md) · [API and file formats](docs/reference.md) · [0BSD software license](LICENSE)
 
 > **AI4S tool family**: this repo is part of a "deterministic verification" line —
