@@ -86,6 +86,30 @@ def test_teaching_example_distinguishes_insertion_and_model_scope():
     assert code == 1 and results[0]['status'] == 'unknown'
 
 
+def test_same_address_in_two_models_stays_model_scoped():
+    """H:77A exists in both models with different rows and provenance.
+
+    Beyond checking the model number, the full returned address (label chain,
+    residue, entity) and the source row/counts must belong to the claimed
+    model, demonstrating no cross-model sharing of the identical address.
+    """
+    claims = [line({"model": 1, "auth_asym_id": "H", "auth_seq_id": "77", "ins_code": "A"}),
+              line({"model": 2, "auth_asym_id": "H", "auth_seq_id": "77", "ins_code": "A"}),
+              # label direction: the same label address also resolves inside each model
+              line({"model": 1, "label_asym_id": "B", "label_seq_id": 73}),
+              line({"model": 2, "label_asym_id": "B", "label_seq_id": 73})]
+    code, results = run('\n'.join(claims) + '\n', sha=TEACHING_DIGEST, structure=TEACHING)
+    assert code == 0 and [r['status'] for r in results] == ['unique'] * 4
+    auth1, auth2, label1, label2 = (r['candidates'][0] for r in results)
+    # Same author address, but each answer carries its own model's full address and source.
+    assert (auth1['label_seq_id'], auth1['first_atom_site_row'], auth1['observed_atom_rows']) == (73, 1, 2)
+    assert (auth2['label_seq_id'], auth2['first_atom_site_row'], auth2['observed_atom_rows']) == (73, 6, 1)
+    assert (label1['model'], label1['auth_seq_id'], label1['first_atom_site_row']) == (1, '77', 1)
+    assert (label2['model'], label2['auth_seq_id'], label2['first_atom_site_row']) == (2, '77', 6)
+    assert all(c['model'] == m for c, m in [(auth1, 1), (auth2, 2), (label1, 1), (label2, 2)])
+    assert {r['structure_sha256'] for r in results} == {TEACHING_DIGEST}
+
+
 def test_unresolved_statuses_are_reported_honestly():
     claims = [line({"model": 1, "auth_asym_id": "H", "auth_seq_id": "78", "ins_code": ""}),   # unique
               line({"model": 1, "auth_asym_id": "H", "auth_seq_id": "999", "ins_code": ""}),  # unknown
