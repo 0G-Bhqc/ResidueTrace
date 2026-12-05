@@ -1,5 +1,9 @@
 # ResidueTrace
 
+[![tests](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml/badge.svg)](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml)
+[![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)](https://www.python.org/)
+
 **Does the residue marked in your figure match the one in your results table?** ResidueTrace checks both references against the same protein structure and shows which residue each one identifies.
 
 [Read the worked example](docs/case-3b9f.md) · [Try it locally](#try-it-locally) · [简体中文](README.zh-CN.md)
@@ -29,3 +33,9 @@ python -m residuetrace demo --out out/demo
 Open `out/demo/report.html`. The included teaching example is synthetic and should pass. To see an intentional mismatch before installing anything, [inspect the 3B9F evidence](docs/case-3b9f.md). The audit runs offline; installing dependencies may require a connection. Reports embed the supplied figure and table fields, so share them as carefully as the originals.
 
 [Benchmark and data provenance](benchmark/README.md) · [API and file formats](docs/reference.md) · [0BSD software license](LICENSE)
+
+> **AI4S tool family**: this repo is part of a "deterministic verification" line —
+> [ThermoLit-Surveyor](https://github.com/0G-Bhqc/ThermoLit-Surveyor) (research-loop agent) ·
+> [fieldmate](https://github.com/0G-Bhqc/fieldmate) (physics guardrails for agents) ·
+> [pfdenoise](https://github.com/0G-Bhqc/pfdenoise) (physics-prior denoising benchmark) ·
+> ResidueTrace (evidence auditing).
