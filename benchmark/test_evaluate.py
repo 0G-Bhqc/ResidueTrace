@@ -46,3 +46,12 @@ def test_duplicate_prediction_rejected(tmp_path):
     path.write_text('{"case":"consistent", "case":"conflict"}')
     with pytest.raises(ValueError, match="Duplicate"):
         bench["predictions_file"](path)
+
+
+def test_1l2y_checker_refuses_other_structures(tmp_path):
+    """The pinned-digest gate must reject any non-1L2Y input before resolving."""
+    import sys
+
+    checker = run_path(str(Path(__file__).with_name("check_1l2y.py")))
+    assert checker["main"]([str(Path(__file__).parents[1] / "src" / "residuetrace" / "demo" / "teaching.cif")]) == 2
+
