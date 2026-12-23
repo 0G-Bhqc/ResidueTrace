@@ -5,3 +5,7 @@ __pycache__/
 build/
 dist/
 /out/
+
+# docs/protein-identity 中的本机路径日志，不随仓提交
+docs/protein-identity/.ri-evidence/core_runtime.log
+docs/protein-identity/.ri-evidence/verify_case.negatives.log

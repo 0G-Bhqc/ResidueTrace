@@ -1,0 +1,24 @@
+== Inputs ==
+structure path=benchmark/data/3b9f.cif sha256=4328a7037e6f7f852312e640bcd1d9839ab99b786a03edb9f38d5b958d714bbc bytes=956
+fixture   path=docs/protein-identity/fixtures/missing-chain.cif sha256=a2725254ce4f771249c563dafcafd5339bcacee9ec3a7b258050f82e506aa6d3 bytes=826
+== Five atom rows ==
+file_line atom_id altLoc label   auth    residue group
+       29    1035      A B:73   H:77A   ARG     G1
+       30    1036      B B:73   H:77A   ARG     G1
+       31    1057      A B:74   H:78    ASN     G2
+       32    1058      B B:74   H:78    ASN     G2
+       33    1072      . B:75   H:79    ILE     G3
+== Checks ==
+PASS excerpt.digest: sha256=4328a7037e6f7f852312e640bcd1d9839ab99b786a03edb9f38d5b958d714bbc bytes=956
+PASS excerpt.file_lines: file_lines=[29, 30, 31, 32, 33]
+PASS excerpt.atom_rows: atom_rows=5 values_match=True
+PASS excerpt.residue_count: atom_rows=5 residue_observations=3 atoms_per_residue=[2, 2, 1]
+PASS case.positive.h77a_b73: H:77A -> B:73 ARG; B:73 -> H:77A; observed_atom_rows=2
+PASS case.positive.b74_valid: B:74 -> H:78 ASN; observed_atom_rows=2
+PASS case.negative.b74_mismatch: H:77A -> B:73 ARG; B:74 -> H:78 / B:74 ASN; pair=conflict
+PASS case.negative.empty_insertion: H:77 without insertion=unknown; H:78 without insertion -> B:74 ASN
+PASS case.altloc.orthogonal_to_residue: G1 insertion=A altLoc=['A', 'B']; G2 insertion=none altLoc=['A', 'B']; G3 insertion=none altLoc=['.']
+PASS fixture.digest: sha256=a2725254ce4f771249c563dafcafd5339bcacee9ec3a7b258050f82e506aa6d3 bytes=826
+PASS case.negative.missing_chain: fixture_residues=2 number_only_candidates=2; chainless=undeclared; H:77A -> A:10 ARG; L:77A -> B:20 ASN
+== Summary ==
+PASS: 11 of 11 checks passed; 0 failed
