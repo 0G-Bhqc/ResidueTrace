@@ -40,6 +40,16 @@ For scripts and pipelines that resolve individual identifier claims without figu
 
 [Benchmark and data provenance](benchmark/README.md) · [API and file formats](docs/reference.md) · [0BSD software license](LICENSE)
 
+## Requirements
+
+- Python 3.11 or newer (`requires-python = ">=3.11"` in `pyproject.toml`).
+- Runtime dependencies, installed by `python -m pip install .`: `gemmi>=0.7,<0.8` and `Pillow>=10,<13`.
+- The test suite uses the optional `test` extra (`pytest>=8,<10`); CI runs the `tests` workflow on Ubuntu and Windows with Python 3.11.
+
+## License
+
+Released under the [Zero-Clause BSD (0BSD)](LICENSE) license: use, copy, modify, and/or distribute this software for any purpose, with or without fee.
+
 > **AI4S tool family**: this repo is part of a "deterministic verification" line —
 > [ThermoLit-Surveyor](https://github.com/0G-Bhqc/ThermoLit-Surveyor) (research-loop agent) ·
 > [fieldmate](https://github.com/0G-Bhqc/fieldmate) (physics guardrails for agents) ·
