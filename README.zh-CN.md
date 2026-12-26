@@ -1,5 +1,12 @@
 # ResidueTrace
 
+[![tests](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml/badge.svg)](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml)
+[![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)](https://www.python.org/)
+[![Code of conduct](https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant-ff69b4.svg)](.github/CODE_OF_CONDUCT.md)
+[![Contributing](https://img.shields.io/badge/Contributing-Welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Security](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
+
 **图里标出的残基，和结果表里写的是同一个吗？** ResidueTrace 用同一份蛋白质结构档案核对两处编号，并列出它们各自指向的残基。
 
 [看一个实际编号案例](docs/case-3b9f.md) · [在本地试用](#在本地试用) · [English](README.md)
@@ -29,3 +36,11 @@ python -m residuetrace demo --out out/demo
 打开 `out/demo/report.html`。内置教学示例是合成数据，预期结果为通过；不安装也可以[查看 3B9F 的错配依据](docs/case-3b9f.md)。核验时不联网，首次安装依赖可能需要联网。报告包含原图和表格字段，分享前请按原始数据的敏感程度检查。
 
 [评测与数据出处](benchmark/README.md) · [API 与文件格式](docs/reference.md) · [0BSD 软件许可](LICENSE)
+
+## 社区与支持
+
+- 缺陷、功能建议与使用问题：[GitHub Issues](https://github.com/0G-Bhqc/ResidueTrace/issues)
+- 开发环境、测试要求与 PR 结构：[CONTRIBUTING.md](CONTRIBUTING.md)
+- 私密漏洞报告：[SECURITY.md](SECURITY.md)
+- 社区行为准则：[CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
+- 公开报告请使用合成或可再分发夹具；不要发布私有图、表或结构文件。

@@ -3,6 +3,9 @@
 [![tests](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml/badge.svg)](https://github.com/0G-Bhqc/ResidueTrace/actions/workflows/tests.yml)
 [![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-green.svg)](https://www.python.org/)
+[![Code of conduct](https://img.shields.io/badge/Code%20of%20Conduct-Contributor%20Covenant-ff69b4.svg)](.github/CODE_OF_CONDUCT.md)
+[![Contributing](https://img.shields.io/badge/Contributing-Welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Security](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
 
 **Does the residue marked in your figure match the one in your results table?** ResidueTrace checks both references against the same protein structure and shows which residue each one identifies.
 
@@ -45,6 +48,14 @@ For scripts and pipelines that resolve individual identifier claims without figu
 - Python 3.11 or newer (`requires-python = ">=3.11"` in `pyproject.toml`).
 - Runtime dependencies, installed by `python -m pip install .`: `gemmi>=0.7,<0.8` and `Pillow>=10,<13`.
 - The test suite uses the optional `test` extra (`pytest>=8,<10`); CI runs the `tests` workflow on Ubuntu and Windows with Python 3.11.
+
+## Community and support
+
+- Bugs, feature proposals, and usage questions: [GitHub Issues](https://github.com/0G-Bhqc/ResidueTrace/issues)
+- Development setup, test expectations, and PR structure: [CONTRIBUTING.md](CONTRIBUTING.md)
+- Private vulnerability reports: [SECURITY.md](SECURITY.md)
+- Community behavior: [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
+- Use synthetic fixtures in public reports; do not post private figures, tables, or structure files.
 
 ## License
 
