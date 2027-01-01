@@ -7,11 +7,11 @@ written to stdout in input order. No figures, CSV, HTML, services, or models.
 
 import hashlib
 import json
-import math
 import re
 import sys
 from pathlib import Path
 
+from ._json import loads_strict
 from .structure import AuditError, read_crosswalk
 
 SHA256 = re.compile(r"[0-9a-fA-F]{64}\Z")
@@ -20,26 +20,6 @@ CONTEXT_LIMIT = 200
 
 class InputError(ValueError):
     """A stdin line (or the absence of one) violates the claim-line protocol."""
-
-
-def _pairs(pairs):
-    seen = set()
-    for key, _ in pairs:
-        if key in seen:
-            raise InputError(f"duplicate JSON field {key!r}")
-        seen.add(key)
-    return dict(pairs)
-
-
-def _finite(token):
-    number = float(token)
-    if not math.isfinite(number):
-        raise InputError(f"non-finite JSON number: {token}")
-    return number
-
-
-def _constant(name):
-    raise InputError(f"non-finite JSON literal: {name}")
 
 
 def _decode(raw, number):
@@ -57,7 +37,7 @@ def _decode(raw, number):
 
 def _claim(text, number):
     try:
-        claim = json.loads(text, object_pairs_hook=_pairs, parse_float=_finite, parse_constant=_constant)
+        claim = loads_strict(text, error_cls=InputError)
     except InputError as exc:
         raise InputError(f"line {number}: {exc}") from exc
     except json.JSONDecodeError as exc:
@@ -80,9 +60,9 @@ def resolve_stream(index, instream, out, digest):
             shown = text if len(text) <= CONTEXT_LIMIT else text[:CONTEXT_LIMIT] + "..."
             raise InputError(f"{exc} [input: {shown!r}]") from exc
         result = index.resolve(claim)
-        unresolved |= result["status"] != "unique"
-        record = {"line": number, **result, "structure_sha256": digest}
-        out.write(json.dumps(record, ensure_ascii=True).encode('ascii') + b'\n')
+        unresolved |= result.status != "unique"
+        record = {"line": number, **result.to_dict(), "structure_sha256": digest}
+        out.write(json.dumps(record, ensure_ascii=True).encode("ascii") + b"\n")
         out.flush()  # A pipe client can read this row before sending its next claim.
     if not lines:
         raise InputError("empty input: expected at least one claim line")
@@ -114,9 +94,15 @@ def run(args, instream=None, out=None):
 
 
 def add_parser(subparsers):
-    resolve = subparsers.add_parser('resolve',
-                                    help='resolve identifier claims from stdin against a digest-pinned structure')
-    resolve.add_argument('structure', type=Path, help='local mmCIF structure file')
-    resolve.add_argument('--sha256', required=True, metavar='SHA',
-                         help='expected sha256 over the exact structure bytes (64 hex digits)')
+    resolve = subparsers.add_parser(
+        "resolve",
+        help="resolve identifier claims from stdin against a digest-pinned structure",
+    )
+    resolve.add_argument("structure", type=Path, help="local mmCIF structure file")
+    resolve.add_argument(
+        "--sha256",
+        required=True,
+        metavar="SHA",
+        help="expected sha256 over the exact structure bytes (64 hex digits)",
+    )
     return resolve

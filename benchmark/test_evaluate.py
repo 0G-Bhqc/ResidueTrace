@@ -25,7 +25,7 @@ def test_reference_scores_and_pairs(tmp_path):
         for i in subset:
             path = root / i["manifest"]
             m = bench["read_json"](path)
-            assert audit(path)["ok"] is (gold[i["id"]] == "consistent")
+            assert audit(path).ok is (gold[i["id"]] == "consistent")
             region, = m["regions"]
             if gold[i["id"]] != "insufficient":
                 key = (m["structure"]["sha256"], m["figure"]["sha256"], json.dumps(region, sort_keys=True))

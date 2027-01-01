@@ -21,8 +21,8 @@ def worked_example():
             if case["entry"] != "3b9f":
                 continue
             report, png, _ = evaluate(root / case["manifest"])
-            region, = report["regions"]
-            if region["row_key"] == "r17" and region["status"] == "conflict":
+            region, = report.regions
+            if region.row_key == "r17" and region.status == "conflict":
                 return render(report, png)
     raise ValueError("The documented 3B9F conflict is missing from the benchmark")
 

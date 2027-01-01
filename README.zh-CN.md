@@ -37,6 +37,19 @@ python -m residuetrace demo --out out/demo
 
 [评测与数据出处](benchmark/README.md) · [API 与文件格式](docs/reference.md) · [0BSD 软件许可](LICENSE)
 
+如果只想直接查看单个 mmCIF 文件里的编号映射、插入码或跨链重号（无需清单与 SHA-256）：
+
+```sh
+residuetrace inspect benchmark/data/3b9f.cif --chain H --res 77A
+residuetrace inspect benchmark/data/3b9f.cif --res 73-75 --json
+```
+
+```python
+from residuetrace import inspect_structure
+
+report = inspect_structure("benchmark/data/3b9f.cif", chain="auth:H", res="77A")
+```
+
 ## 社区与支持
 
 - 缺陷、功能建议与使用问题：[GitHub Issues](https://github.com/0G-Bhqc/ResidueTrace/issues)

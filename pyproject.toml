@@ -23,7 +23,7 @@ where = ["src"]
 namespaces = false
 
 [tool.setuptools.package-data]
-residuetrace = ["demo/*.cif", "demo/*.png", "demo/*.csv", "demo/*.json"]
+residuetrace = ["report.css", "demo/*.cif", "demo/*.png", "demo/*.csv", "demo/*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests", "benchmark"]

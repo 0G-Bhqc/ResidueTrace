@@ -52,7 +52,7 @@ def showcase(bundle):
 def test_verified_bundle_shows_verdict_counts_and_side_by_side(bundle):
     report, html = showcase(bundle)
     page = Page(html)
-    assert report['ok']
+    assert report.ok
     verdict = page.text_of('verdict')
     assert 'Verified as a whole' in verdict and 'figure–table links agree' in verdict
     assert '<td>2</td>' in html  # region count and per-side resolution counts
@@ -88,7 +88,7 @@ def test_report_stays_offline_accessible_and_balanced(bundle):
 def test_conflict_marks_differing_identity_cells(bundle):
     bundle.regions[0]['claim']['ins_code'] = ''
     report, html = showcase(bundle)
-    assert report['regions'][0]['status'] == 'conflict'
+    assert report.regions[0].status == 'conflict'
     assert '<span class="badge bad">conflict</span>' in html
     assert html.count('<td class="diff">') == 4  # insertion code and label residue rows, both sides marked
     page = Page(html)
@@ -101,7 +101,7 @@ def test_conflict_marks_differing_identity_cells(bundle):
 def test_insufficient_evidence_explains_itself(bundle):
     bundle.regions[0]['claim'].update(auth_seq_id='999', ins_code='')
     report, html = showcase(bundle)
-    assert report['regions'][0]['status'] == 'unknown'
+    assert report.regions[0].status == 'unknown'
     region = Page(html).text_of('region-0')
     assert 'not an observed polymer residue' in region  # per-side explanation
     assert '999' in region  # declared claim value shown even though unresolved
@@ -113,7 +113,7 @@ def test_ambiguity_reports_candidate_count(bundle):
     bundle.replace('structure', bundle.file('structure').read_text()
                    + 'ATOM 7 C CA . GLY B 1 76 A 2 2 2 1 77 GLY H CA 1\n')
     report, html = showcase(bundle)
-    assert report['regions'][0]['status'] == 'ambiguous'
+    assert report.regions[0].status == 'ambiguous'
     region = Page(html).text_of('region-0')
     assert 'matches 2 observed residues' in region
     assert '<td class="diff">' not in html
@@ -122,7 +122,7 @@ def test_ambiguity_reports_candidate_count(bundle):
 def test_bad_hash_withholds_figure_and_explains_the_halt(bundle):
     bundle.manifest['figure']['sha256'] = '0' * 64
     report, html = showcase(bundle)
-    assert not report['ok'] and report['figure_size'] is None
+    assert not report.ok and report.figure_size is None
     assert '<image' not in html and 'Figure withheld' in html
     assert '<span class="badge bad">hash_mismatch</span>' in html
     page = Page(html)
@@ -137,7 +137,7 @@ def test_bundle_issues_surface_outside_per_region_verdicts(bundle):
     src = bundle.file('table').read_text()
     bundle.replace('table', src + src.splitlines()[1] + '\n')
     report, html = showcase(bundle)
-    assert report['issues'] and not report['ok']
+    assert report.issues and not report.ok
     page = Page(html)
     issues = page.text_of('issues')
     assert 'duplicate CSV row_key' in issues and 'k1' in issues
@@ -148,7 +148,7 @@ def test_bundle_issues_surface_outside_per_region_verdicts(bundle):
 def test_orphan_row_is_reported_in_bundle_issues(bundle):
     bundle.regions.pop()
     report, html = showcase(bundle)
-    assert not report['ok']
+    assert not report.ok
     issues = Page(html).text_of('issues')
     assert 'row has no matching region' in issues and 'k2' in issues
     assert 'Verified' not in Page(html).text_of('verdict')  # lowercase 'verified' count still shown

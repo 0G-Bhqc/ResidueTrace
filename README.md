@@ -55,6 +55,19 @@ ResidueTrace returns:
 | `resolve` JSONL interface | Resolve identifier claims without figures, CSV tables, or HTML reports. |
 | Explicit unresolved states | Missing chains and ambiguous references are reported instead of guessed. |
 
+For quick structure inspection without a manifest or SHA-256 pin:
+
+```bash
+residuetrace inspect benchmark/data/3b9f.cif --chain H --res 77A
+residuetrace inspect benchmark/data/3b9f.cif --res 73-75 --json
+```
+
+```python
+from residuetrace import inspect_structure
+
+report = inspect_structure("benchmark/data/3b9f.cif", chain="auth:H", res="77A")
+```
+
 For scripts and pipelines:
 
 ```bash

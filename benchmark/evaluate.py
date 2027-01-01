@@ -97,11 +97,11 @@ def literal(path):
 def mapped(path):
     from residuetrace import audit
     result = audit(path)
-    region, = result["regions"]
-    if region["status"] == "verified" and not result["ok"]:
+    region, = result.regions
+    if region.status == "verified" and not result.ok:
         raise ValueError("A benchmark input has an unexpected bundle-level failure")
     return {"verified": "consistent", "conflict": "conflict", "undeclared": "insufficient",
-            "ambiguous": "insufficient", "unknown": "insufficient"}[region["status"]]
+            "ambiguous": "insufficient", "unknown": "insufficient"}[region.status]
 
 
 def score(items, gold, predictions):
